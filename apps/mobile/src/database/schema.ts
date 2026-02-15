@@ -1,0 +1,71 @@
+import { appSchema, tableSchema } from '@nozbe/watermelondb';
+
+export const schema = appSchema({
+  version: 1,
+  tables: [
+    tableSchema({
+      name: 'tournaments',
+      columns: [
+        { name: 'server_id', type: 'string', isOptional: true, isIndexed: true },
+        { name: 'name', type: 'string' },
+        { name: 'format', type: 'string' },
+        { name: 'start_date', type: 'string', isOptional: true },
+        { name: 'end_date', type: 'string', isOptional: true },
+        { name: 'location', type: 'string', isOptional: true },
+        { name: 'status', type: 'string' },
+        { name: 'synced', type: 'boolean' },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+    tableSchema({
+      name: 'teams',
+      columns: [
+        { name: 'server_id', type: 'string', isOptional: true, isIndexed: true },
+        { name: 'tournament_id', type: 'string', isIndexed: true },
+        { name: 'name', type: 'string' },
+        { name: 'logo_url', type: 'string', isOptional: true },
+        { name: 'synced', type: 'boolean' },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+    tableSchema({
+      name: 'matches',
+      columns: [
+        { name: 'server_id', type: 'string', isOptional: true, isIndexed: true },
+        { name: 'tournament_id', type: 'string', isIndexed: true },
+        { name: 'team_a_id', type: 'string', isIndexed: true },
+        { name: 'team_b_id', type: 'string', isIndexed: true },
+        { name: 'scheduled_at', type: 'number', isOptional: true },
+        { name: 'venue', type: 'string', isOptional: true },
+        { name: 'status', type: 'string' },
+        { name: 'toss_winner', type: 'string', isOptional: true },
+        { name: 'toss_decision', type: 'string', isOptional: true },
+        { name: 'team_a_runs', type: 'number', isOptional: true },
+        { name: 'team_a_wickets', type: 'number', isOptional: true },
+        { name: 'team_a_overs', type: 'number', isOptional: true },
+        { name: 'team_b_runs', type: 'number', isOptional: true },
+        { name: 'team_b_wickets', type: 'number', isOptional: true },
+        { name: 'team_b_overs', type: 'number', isOptional: true },
+        { name: 'winner_id', type: 'string', isOptional: true },
+        { name: 'synced', type: 'boolean' },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+    tableSchema({
+      name: 'sync_queue',
+      columns: [
+        { name: 'entity_type', type: 'string', isIndexed: true },
+        { name: 'entity_id', type: 'string', isIndexed: true },
+        { name: 'action', type: 'string' },
+        { name: 'data', type: 'string' },
+        { name: 'attempts', type: 'number' },
+        { name: 'last_error', type: 'string', isOptional: true },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' },
+      ],
+    }),
+  ],
+});

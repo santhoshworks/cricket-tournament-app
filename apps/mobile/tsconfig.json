@@ -3,6 +3,7 @@
   "compilerOptions": {
     "strict": true,
     "jsx": "react-native",
+    "experimentalDecorators": true,
     "paths": {
       "@cricket/shared-types": ["../../packages/shared-types/src"],
       "@/*": ["./src/*"]
