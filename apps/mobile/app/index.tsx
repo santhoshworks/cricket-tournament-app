@@ -1,9 +1,8 @@
-import { useEffect } from 'react';
 import { Redirect } from 'expo-router';
+import { useAuthStore } from '@/store';
 
 export default function Index() {
-  // TODO: Check auth state from Zustand store
-  const isAuthenticated = false;
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   if (isAuthenticated) {
     return <Redirect href="/(tabs)" />;
