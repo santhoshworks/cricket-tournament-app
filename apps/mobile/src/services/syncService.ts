@@ -2,6 +2,7 @@ import { database } from '@/database';
 import SyncQueue from '@/database/models/SyncQueue';
 import { apiClient } from './api/client';
 import { Q } from '@nozbe/watermelondb';
+import { conflictResolver } from './conflictResolver';
 
 export class SyncService {
   private isSyncing = false;
@@ -93,6 +94,25 @@ export class SyncService {
 
       return response.data;
     } else if (action === 'update') {
+      // Fetch current server version
+      const serverResponse = await apiClient.get(`/tournaments/${data.serverId}`);
+      const serverData = serverResponse.data;
+
+      // Detect conflict
+      const conflict = conflictResolver.detectConflict('tournament', localId, data, serverData);
+
+      if (conflict) {
+        console.log('[SyncService] Conflict detected for tournament', conflict);
+        const resolution = await conflictResolver.resolveConflict(conflict);
+
+        if (resolution) {
+          return await apiClient.put(`/tournaments/${data.serverId}`, resolution);
+        } else {
+          // Manual resolution required
+          throw new Error('Conflict requires manual resolution');
+        }
+      }
+
       return await apiClient.put(`/tournaments/${data.serverId}`, data);
     } else if (action === 'delete') {
       return await apiClient.delete(`/tournaments/${data.serverId}`);
