@@ -11,6 +11,7 @@ import { TeamsModule } from './modules/teams/teams.module';
 import { PlayersModule } from './modules/players/players.module';
 import { MatchesModule } from './modules/matches/matches.module';
 import { ScoringModule } from './modules/scoring/scoring.module';
+import { WebsocketModule } from './modules/websocket/websocket.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { RolesGuard } from './modules/auth/guards/roles.guard';
 
@@ -29,6 +30,7 @@ import { RolesGuard } from './modules/auth/guards/roles.guard';
     PlayersModule,
     MatchesModule,
     ScoringModule,
+    WebsocketModule,
   ],
   controllers: [AppController],
   providers: [

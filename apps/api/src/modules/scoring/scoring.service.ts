@@ -212,7 +212,7 @@ export class ScoringService {
     if (ball.isBoundary) bowlerInnings.fours += 1;
     if (ball.isSix) bowlerInnings.sixes += 1;
 
-    if (ball.isWicket && this.isBowlerWicket(ball.dismissalType)) {
+    if (ball.isWicket && ball.dismissalType && this.isBowlerWicket(ball.dismissalType)) {
       bowlerInnings.wickets += 1;
     }
 
