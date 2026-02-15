@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cricket-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-cricket}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cricket123}
+      POSTGRES_DB: ${DB_NAME:-cricket_tournament}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cricket}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cricket-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: cricket-pgadmin
+    profiles: ["dev"]
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@cricket.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - cricket-network
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
+networks:
+  cricket-network:
+    driver: bridge
