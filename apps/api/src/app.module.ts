@@ -6,6 +6,11 @@ import { DatabaseModule } from './database/database.module';
 import { OrganizationsModule } from './modules/organizations/organizations.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { TournamentsModule } from './modules/tournaments/tournaments.module';
+import { TeamsModule } from './modules/teams/teams.module';
+import { PlayersModule } from './modules/players/players.module';
+import { MatchesModule } from './modules/matches/matches.module';
+import { ScoringModule } from './modules/scoring/scoring.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { RolesGuard } from './modules/auth/guards/roles.guard';
 
@@ -19,6 +24,11 @@ import { RolesGuard } from './modules/auth/guards/roles.guard';
     OrganizationsModule,
     UsersModule,
     AuthModule,
+    TournamentsModule,
+    TeamsModule,
+    PlayersModule,
+    MatchesModule,
+    ScoringModule,
   ],
   controllers: [AppController],
   providers: [
