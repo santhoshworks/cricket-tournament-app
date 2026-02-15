@@ -10,3 +10,4 @@ export { MatchStats } from './MatchStats';
 export { PlayerStats } from './PlayerStats';
 export { TournamentForm } from './TournamentForm';
 export { TeamManager } from './TeamManager';
+export { SyncStatus } from './SyncStatus';

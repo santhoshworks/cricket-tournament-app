@@ -27,7 +27,8 @@
     "react-native-svg": "14.1.0",
     "@nozbe/watermelondb": "^0.27.1",
     "@nozbe/with-observables": "^1.6.0",
-    "expo-sqlite": "~13.2.0"
+    "expo-sqlite": "~13.2.0",
+    "@react-native-community/netinfo": "11.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",
