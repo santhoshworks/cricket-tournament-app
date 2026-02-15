@@ -6,3 +6,5 @@ export { ScoringControls } from './ScoringControls';
 export { PlayerSelector } from './PlayerSelector';
 export { WicketModal } from './WicketModal';
 export { WagonWheel } from './WagonWheel';
+export { MatchStats } from './MatchStats';
+export { PlayerStats } from './PlayerStats';
