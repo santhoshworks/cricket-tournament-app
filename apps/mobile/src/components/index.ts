@@ -12,3 +12,4 @@ export { TournamentForm } from './TournamentForm';
 export { TeamManager } from './TeamManager';
 export { SyncStatus } from './SyncStatus';
 export { ConflictResolverModal } from './ConflictResolver';
+export { NotificationSettings } from './NotificationSettings';
