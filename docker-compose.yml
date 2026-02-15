@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: cricket-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cricket
+      POSTGRES_PASSWORD: cricket123
+      POSTGRES_DB: cricket_tournament
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cricket -d cricket_tournament"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cricket-network
+
+  # Optional: pgAdmin for database management UI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: cricket-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@cricket.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_LISTEN_PORT: 80
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - cricket-network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  cricket-network:
+    driver: bridge
